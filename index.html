@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/calendario.js" defer></script>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <h1>Calendario dell'Avvento 2026</h1>
+        </header>
+        <main id="calendario"></main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+
+    <dialog id="finestra-password">
+        <form id="form-password">
+            <h2 id="titolo-finestra">Giorno</h2>
+            <label for="input-password">
+                Risolto il quiz di oggi? Scrivi la risposta e gioca!
+            </label>
+            <p>NON scrivere password o dati personali!</p>
+            <input type="text", id="input-password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            <p id= "messaggio-errore" class="errore" aria-live="polite">
+                Risposta sbagliata, riprova!
+            </p>
+            <div class="pulsanti">
+                <button type="button" id="annulla">Annulla</button>
+                <button type="submit">Invia</button>
+            </div>
+        </form>
+    </dialog>
+</html>

@@ -1,0 +1,278 @@
+:root {
+  --sfondo: #0f2a3d;          /* colore di fondo della pagina */
+  --testo: #fdfaf3;           /* colore del testo */
+  --casella: #b3263a;         /* caselle ancora chiuse */
+  --casella-aperta: #2f6b4f;  /* caselle già sbloccate */
+  --oro: #f2c14e;             /* stella del 25 e bordo di selezione */
+  --ombra: rgba(0, 0, 0, 0.35); /* nero trasparente al 35% per le ombre */
+  --raggio: 12px;             /* quanto sono arrotondati gli angoli */
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;                    
+  min-height: 100vh;             
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sfondo);
+  color: var(--testo);
+  font-family: var(--font);
+  line-height: 1.4;
+}
+
+
+.site-header {
+  text-align: center;
+  padding: 1.5rem 1rem 1rem;     /* spazio interno: sopra 1.5, lati 1, sotto 1.
+                                    rem = grandezza del testo base (di solito 16px) */
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+
+main {
+  flex: 1;                       
+  display: flex;
+  justify-content: center;       
+  padding: 1rem;
+}
+
+
+#calendario {
+  display: grid;                           
+  grid-template-columns: repeat(5, 1fr);    
+  gap: clamp(6px, 2vw, 14px);               
+  width: min(100%, 560px);                 
+  align-content: start;                    
+
+.casella {
+  aspect-ratio: 1;               
+  border: none;             
+  border-radius: var(--raggio); 
+  background: var(--casella);
+  color: var(--testo);
+  font: inherit;           
+  font-size: clamp(1rem, 4vw, 1.6rem);
+  font-weight: 700;            
+  cursor: pointer;            
+
+  box-shadow: 0 4px 0 var(--ombra);
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  touch-action: manipulation;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.casella:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ombra);
+}
+
+@media (hover: hover) {
+  .casella:hover {
+    transform: translateY(-3px);          
+    box-shadow: 0 7px 0 var(--ombra);     
+  }
+}
+
+
+.casella:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;                    
+}
+
+.casella.aperta {
+  background: var(--casella-aperta);
+}
+
+
+.casella.speciale {
+  background: var(--oro);
+  color: var(--sfondo);          
+  border-radius: 0;
+  box-shadow: none;             
+  padding-top: 12%;             
+
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+    50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+  );
+}
+
+.casella.speciale:focus-visible {
+  background: var(--testo);
+}
+
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;        
+  opacity: 0.75;                
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .casella {
+    transition: none;
+  }
+}
+
+dialog {
+  border: none;
+  border-radius: var(--raggio);
+  padding: 1.5rem;
+  width: min(90vw, 380px);       
+  background: var(--testo);      
+  color: var(--sfondo);         
+  font-family: var(--font);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+dialog h2 {
+  margin: 0 0 1rem;               
+  text-align: center;
+}
+
+dialog label {
+  display: block;                
+  margin-bottom: 0.5rem;
+}
+
+dialog input {
+  width: 100%;                    
+  padding: 0.7rem;
+  font: inherit;
+  font-size: 16px;               
+  border: 2px solid var(--sfondo);
+  border-radius: 8px;
+}
+
+dialog input:focus {
+  outline: 3px solid var(--oro);  
+  outline-offset: 1px;
+}
+
+.errore {
+  min-height: 1.4em;
+  margin: 0.5rem 0;
+  color: var(--casella);
+  font-weight: 700;
+}
+
+.pulsanti {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.pulsanti button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pulsanti button[type="submit"] {
+  background: var(--casella);
+  color: var(--testo);
+}
+
+#annulla {
+  background: transparent;
+  color: var(--sfondo);
+  border: 2px solid var(--sfondo);
+}
+
+
+dialog {
+  border: none;
+  border-radius: var(--raggio);
+  padding: 1.5rem;
+  width: min(90vw, 380px);      
+  background: var(--testo);      
+  color: var(--sfondo);       
+  font-family: var(--font);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+dialog h2 {
+  margin: 0 0 1rem;             
+  text-align: center;
+}
+
+dialog label {
+  display: block;              
+  margin-bottom: 0.5rem;
+}
+
+dialog input {
+  width: 100%;                
+  padding: 0.7rem;
+  font: inherit;
+  font-size: 16px;
+  border: 2px solid var(--sfondo);
+  border-radius: 8px;
+}
+
+dialog input:focus {
+  outline: 3px solid var(--oro);
+  outline-offset: 1px;
+}
+
+.errore {
+  min-height: 1.4em;
+  margin: 0.5rem 0;
+  color: var(--casella);
+  font-weight: 700;
+}
+
+.pulsanti {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.pulsanti button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pulsanti button[type="submit"] {
+  background: var(--casella);
+  color: var(--testo);
+}
+
+#annulla {
+  background: transparent;
+  color: var(--sfondo);
+  border: 2px solid var(--sfondo);
+}
+}
