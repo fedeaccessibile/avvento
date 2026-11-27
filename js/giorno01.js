@@ -14,10 +14,10 @@ function cambiaStato(nuovo, messaggio) {
 }
 
 function avvia() {
-  cambiaStato("attesa", "Aspetta il verde...");
+  cambiaStato("attesa", "Pronti...(aspetta il verde)");
   const ritardo = 1500 + Math.random() * 2500;
   timer = setTimeout(() => {
-    cambiaStato("via", "🦌 ORA!");
+    cambiaStato("via", "VIA!🏎️💨");
     inizio = performance.now();
   }, ritardo);
 }
@@ -27,14 +27,14 @@ area.addEventListener("pointerdown", () => {
     avvia();
   } else if (stato === "attesa") {
     clearTimeout(timer);
-    cambiaStato("fine", "Troppo presto! Tocca per riprovare.");
+    cambiaStato("fine", "Partenza falsa, era ancora rosso! Tocca per riprovare.");
   } else if (stato === "via") {
     const tempo = Math.round(performance.now() - inizio);
     if (tempo <= SOGLIA_MS) {
-      cambiaStato("fine", "Ce l'hai fatta! " + tempo + " ms");
+      cambiaStato("fine", "Vittoria! 🏁 tempo impiegato: " + tempo + " ms");
       mostraFinale();
     } else {
-      cambiaStato("fine", tempo + " ms: troppo lento! Tocca per riprovare.");
+      cambiaStato("fine", "I riflessi chiedili per Natale, la situa è tragica💀. Tempo impiegato: " + tempo + " ms. Tocca per riprovare.");
     }
   }
 });
