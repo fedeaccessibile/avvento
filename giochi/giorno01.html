@@ -1,9 +1,29 @@
 <!DOCTYPE html>
 <html>
     <head>
-
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/calendario.js" defer></script>
+        <script src="../js/giorno01.js" defer></script>
     </head>
-    <body>
-        <h1>Pagina aperta con successo</h1>
+    <body data-giorno="1">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>Formula 1</h1>
+            <h2>Clicca quando diventa verde per vincere, mettici meno tempo possibile. Pronti... via!</h2>
+        </header>
+        <main class="pagina-gioco">
+            <div id="area-riflessi" data-stato="inizio">
+                <p id="testo-riflessi">Tocca per iniziare</p>
+            </div>
+            <section id="finale" class="finale" hidden>
+                Complimenti
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
     </body>
 </html>

@@ -1,11 +1,7 @@
-// ===== CONFIGURAZIONE =====
-const CHIAVE_STORAGE = "avvento2026-aperti";
-
 const SOLUZIONI = {
   1: "6258a5e0eb772911d4f92be5b5db0e14511edbe01d1d0ddd1d5a2cb9db9a56ba",
 };
 
-// ===== ELEMENTI DELLA PAGINA =====
 const calendario = document.getElementById("calendario");
 const finestra = document.getElementById("finestra-password");
 const form = document.getElementById("form-password");
@@ -16,7 +12,6 @@ const annulla = document.getElementById("annulla");
 
 let giornoSelezionato = null;
 
-// ===== FUNZIONI =====
 function normalizza(testo) {
   return testo
     .trim()
@@ -34,26 +29,6 @@ async function hashRisposta(testo) {
     .join("");
 }
 
-function leggiAperti() {
-  try {
-    const salvato = localStorage.getItem(CHIAVE_STORAGE);
-    return salvato ? JSON.parse(salvato) : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function salvaAperto(giorno) {
-  const aperti = leggiAperti();
-  if (!aperti.includes(giorno)) {
-    aperti.push(giorno);
-    try {
-      localStorage.setItem(CHIAVE_STORAGE, JSON.stringify(aperti));
-    } catch (e) {
-      // se il salvataggio non funziona, il gioco si apre lo stesso
-    }
-  }
-}
 
 function pagina(giorno) {
   return "giochi/giorno" + String(giorno).padStart(2, "0") + ".html";
@@ -68,7 +43,6 @@ function apriFinestra(giorno) {
   input.focus();
 }
 
-// ===== EVENTI DELLA FINESTRA =====
 form.addEventListener("submit", async (evento) => {
   evento.preventDefault();
 
@@ -90,7 +64,6 @@ form.addEventListener("submit", async (evento) => {
 
 annulla.addEventListener("click", () => finestra.close());
 
-// ===== CREAZIONE DELLA GRIGLIA =====
 const aperti = leggiAperti();
 
 for (let giorno = 1; giorno <= 25; giorno++) {
