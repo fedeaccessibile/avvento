@@ -27,14 +27,14 @@ area.addEventListener("pointerdown", () => {
     avvia();
   } else if (stato === "attesa") {
     clearTimeout(timer);
-    cambiaStato("fine", "Partenza falsa, era ancora rosso! Tocca per riprovare.");
+    cambiaStato("fine", "Partenza falsa, era ancora rosso!\nTocca per riprovare.");
   } else if (stato === "via") {
     const tempo = Math.round(performance.now() - inizio);
     if (tempo <= SOGLIA_MS) {
-      cambiaStato("fine", "Vittoria! 🏁 tempo impiegato: " + tempo + " ms");
+      cambiaStato("fine", "Vittoria! 🏁\ntempo impiegato: " + tempo + " ms");
       mostraFinale();
     } else {
-      cambiaStato("fine", "I riflessi chiedili per Natale, la situa è tragica💀. Tempo impiegato: " + tempo + " ms. Tocca per riprovare.");
+      cambiaStato("fine", "I riflessi chiedili per Natale, la situa è tragica💀.\nTempo impiegato: " + tempo + " ms.\nTocca per riprovare.");
     }
   }
 });
