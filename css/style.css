@@ -1,18 +1,11 @@
 :root {
    --sfondo: #0f2a3d;
-   /* colore di fondo della pagina */
    --testo: #fdfaf3;
-   /* colore del testo */
    --casella: #b3263a;
-   /* caselle ancora chiuse */
    --casella-aperta: #2f6b4f;
-   /* caselle già sbloccate */
    --oro: #f2c14e;
-   /* stella del 25 e bordo di selezione */
    --ombra: rgba(0, 0, 0, 0.35);
-   /* nero trasparente al 35% per le ombre */
    --raggio: 12px;
-   /* quanto sono arrotondati gli angoli */
 
    --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -39,8 +32,6 @@ body {
 .site-header {
    text-align: center;
    padding: 1.5rem 1rem 1rem;
-   /* spazio interno: sopra 1.5, lati 1, sotto 1.
-                                    rem = grandezza del testo base (di solito 16px) */
 }
 
 .site-header h1 {
@@ -315,8 +306,28 @@ dialog input:focus {
    border-radius: 8px;
 }
 
+.pulsante-gioco {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: var(--raggio);
+  background: var(--oro);
+  color: var(--sfondo);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ombra);
+  touch-action: manipulation;
+}
 
-/* RIFLESSI DI NATALE */
+.pulsante-gioco:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ombra);
+}
+
+
+
+/* Formula 1 */
 
 #area-riflessi {
    width: min(100%, 560px);
@@ -350,4 +361,114 @@ dialog input:focus {
 #area-riflessi[data-stato="via"] {
    background: #27ae60;
    color: #ffffff;
+}
+
+/* Trova l'intruso */
+#info-intruso,
+#tempo-intruso {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+#tempo-intruso {
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums; 
+}
+
+#griglia-intruso {
+  display: grid;
+  grid-template-columns: repeat(var(--colonne, 4), 1fr);
+  gap: clamp(4px, 1.5vw, 10px);
+  width: min(100%, 420px);
+}
+
+.cella-intruso {
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: var(--testo);
+  color: inherit;
+  font-size: clamp(1.5rem, 8vw, 2.5rem);
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cella-intruso:active {
+  transform: scale(0.92);
+}
+
+.cella-intruso:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.cella-intruso.sbagliata { background: #c0392b; }
+.cella-intruso.rivelata  { background: #27ae60; }
+
+
+/* Caccia al tesoro */
+
+#info-tesoro {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+#griglia-tesoro {
+  display: grid;
+  grid-template-columns: repeat(var(--colonne, 6), 1fr);
+  gap: clamp(3px, 1vw, 8px);
+  width: min(100%, 420px);
+}
+
+.cella-tesoro {
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--testo);
+  color: var(--sfondo);
+  font: inherit;
+  font-size: clamp(0.9rem, 4vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+.cella-tesoro:active {
+  transform: scale(0.9);
+}
+
+.cella-tesoro:disabled {
+  cursor: default;
+  opacity: 1;
+  color: var(--sfondo);
+}
+
+.cella-tesoro.scavata {
+  --tonalita-vicino: 360;
+  --tonalita-lontano: 180;
+  --saturazione: 85%;
+  --luminosita: 50%;
+
+  background: hsl(
+    calc(var(--tonalita-vicino) + (var(--tonalita-lontano) - var(--tonalita-vicino)) * var(--distanza-rel)),
+    var(--saturazione),
+    var(--luminosita)
+  );
+}
+
+.cella-tesoro.tesoro,
+.cella-tesoro.rivelata {
+  background: var(--oro);
+  font-size: clamp(1.2rem, 6vw, 2rem);
 }
