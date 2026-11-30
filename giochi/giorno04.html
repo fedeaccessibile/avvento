@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/calendario.js" defer></script>
+        <script src="../js/giorno04.js" defer></script>
+    </head>
+    <body data-giorno="4">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>🎨Indovina la sequenza🎨</h1>
+            <h2>Fare l'albero con la giusta sequenza di decorazioni non è per tutti.<br>
+                Indovina la sequenza di colori!</h2>
+                <h3>Segui la legenda, vedi l'esempio se necessario</h3>
+        </header>
+        <main class="pagina-gioco">
+            <p id="info-mm"></p>
+            <p class="legenda">
+                <span class="spia giusto"></span>
+                1 colore è al posto giusto
+            <br>
+                <span class="spia spostato"></span>
+                1 colore è al posto sbagliato
+            <br>
+                <span class="spia"></span>
+                1 colore non c'è
+            </p>
+            <div class="pulsanti">
+                <button type="button" id="mostra-esempio" class="pulsante-gioco">Mostra esempio</button>
+                <button type="button" id="difficolta" class="pulsante-gioco">Difficoltà:</button>
+            </div>
+            <section id="esempio" class ="finale" hidden>
+                <p>
+                    Esempio:
+                </p>
+                <p>
+                    
+                    <span class="pallino" data-colore="4"></span>
+                    <span class="pallino" data-colore="0"></span>
+                    <span class="pallino" data-colore="3"></span>
+                    
+                    <span style="padding-left: 40px;">
+                    <span class="spia giusto"></span>
+                    <span class="spia spostato"></span>
+                    <span class="spia"></span>
+                    </span>
+                </p>
+                <p>
+                    Significa che c'è un colore al posto giusto, uno al posto sbagliato e uno non c'è nella sequenza da indovinare.
+                    </p>
+                    <p>
+                    NON significa che il bianco è giusto, il rosso è al posto sbagliato e il giallo non c'è, né che la sequenza è verde, giallo più un altro colore.
+                    <br>
+                    I pallini di lato indicano solo QUANTI dei colori inseriti sono al posto giusto, colore giusto ma al posto sbagliato e completamente sbagliati.
+                </p>
+            </section>
+            <div id="storico-mm"></div>
+            <div id="riga-corrente"></div>
+            <div id="tavolozza"></div>
+            <div class="pulsanti-mm">
+                <button type="button" id="cancella-mm" class="pulsante-gioco">Cancella</button>
+                <button type="button" id="conferma-mm" class="pulsante-gioco">Conferma</button>
+            </div>
+            <button type="button" id="riprova-mm" class="pulsante-gioco" hidden>Riprova</button>
+            <section id="finale" class="finale" hidden>
+                <p>L'hai trovata!</p>
+                <img src="../imgs/04.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>

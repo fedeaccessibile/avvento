@@ -6,9 +6,12 @@
    --oro: #f2c14e;
    --ombra: rgba(0, 0, 0, 0.35);
    --raggio: 12px;
-
+   --verde: #12df5af1;
+   
    --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
+
+
 
 *,
 *::before,
@@ -325,6 +328,11 @@ dialog input:focus {
   box-shadow: 0 1px 0 var(--ombra);
 }
 
+.pulsante-gioco:disabled {
+  opacity: 0.5;                
+  box-shadow: none;
+  transform: none;            
+}
 
 
 /* Formula 1 */
@@ -471,4 +479,142 @@ dialog input:focus {
 .cella-tesoro.rivelata {
   background: var(--oro);
   font-size: clamp(1.2rem, 6vw, 2rem);
+}
+
+/* Combinazione colori */
+
+#info-mm {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+[data-colore="0"] { background: #d62828; }
+[data-colore="1"] { background: #2a9d4b; }
+[data-colore="2"] { background: #1d63c9; }
+[data-colore="3"] { background: #f4c430; }
+[data-colore="4"] { background: #f5f5f5; }
+[data-colore="5"] { background: #8e44ad; }
+
+.pallino {
+  display: inline-block;
+  width: clamp(1.8rem, 8vw, 2.4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.25);   /* bordino scuro: si vede anche il bianco */
+}
+
+.pallino.vuoto {
+  background: transparent;
+  border: 2px dashed var(--testo);
+  opacity: 0.5;
+}
+
+#storico-mm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(100%, 360px);
+}
+
+.riga-mm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--raggio);
+  background: rgba(255, 255, 255, 0.08);   /* bianco quasi trasparente: una fascia appena visibile */
+}
+
+.pallini {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#riga-corrente {
+  display: flex;
+  gap: 0.5rem;
+  width: min(100%, 360px);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--raggio);
+  outline: 2px dashed var(--oro);
+}
+
+#tavolozza {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.colore-tavolozza {
+  width: clamp(2.75rem, 12vw, 3.25rem);
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 var(--ombra);
+}
+
+.colore-tavolozza:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ombra);
+}
+
+.colore-tavolozza:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pulsanti-mm {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.spie {
+  display: grid;
+  grid-template-columns: repeat(2, 0.7rem);
+  gap: 0.25rem;
+}
+
+.spia {
+  display: inline-block;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--testo);
+  opacity: 0.4;
+}
+
+.spia.giusto {                  
+  background: var(--verde);
+  border-color: var(--sfondo);
+  opacity: 1;
+}
+
+.spia.spostato {                
+  background: var(--oro);
+  border-color: var(--sfondo);
+  opacity: 1;
+}
+
+
+.legenda {
+  margin: 0;
+  text-align: center;
+}
+
+.legenda .spia {
+  vertical-align: middle;
+}
+
+#esempio {
+   width: 80%;
+   align-items: center;
+   justify-content: center;
+   padding: 1rem;
+   border-radius: var(--raggio);
+   text-align: center;
+   background: rgb(13, 124, 132);
+   color: var(--testo);
 }
