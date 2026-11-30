@@ -1,4 +1,5 @@
 const SOLUZIONI = {
+  1: "a148d2425fe9f2c4cd315937d63d8945cc8b7504daf6888f1f73fa3904fed90f"
 };
 
 const calendario = document.getElementById("calendario");
