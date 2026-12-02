@@ -1,5 +1,6 @@
 const SOLUZIONI = {
   1: "a148d2425fe9f2c4cd315937d63d8945cc8b7504daf6888f1f73fa3904fed90f",
+  2: "8ec3e99ade3055c2b616ee759de9a3ee9b672ad18959438137481b55bc69e8d0"
 };
 
 const calendario = document.getElementById("calendario");
