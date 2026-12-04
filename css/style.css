@@ -618,3 +618,90 @@ dialog input:focus {
    background: rgb(13, 124, 132);
    color: var(--testo);
 }
+
+/* MEMORY */
+
+#info-memory {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+#griglia-memory {
+  display: grid;
+  grid-template-columns: repeat(var(--colonne, 4), 1fr);
+  gap: clamp(6px, 2vw, 12px);
+  width: min(100%, 440px);
+}
+
+.carta {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 600px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.carta-interno {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.carta.girata .carta-interno {
+  transform: rotateY(180deg);
+}
+
+.faccia {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+
+.dorso {
+  background: #c4970e;
+  
+  box-shadow: 0 3px 0 var(--ombra);
+}
+
+.fronte {
+  background: var(--testo);
+  transform: rotateY(180deg);
+  font-size: clamp(1.6rem, 8vw, 2.6rem);
+  line-height: 1;
+}
+
+.carta.trovata .fronte {
+  outline: 3px solid var(--oro);
+  outline-offset: -3px;
+}
+
+.carta.trovata {
+  cursor: default;
+}
+
+.carta:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carta-interno {
+    transition: none;
+  }
+}
