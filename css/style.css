@@ -705,3 +705,83 @@ dialog input:focus {
     transition: none;
   }
 }
+
+
+/* IL BICCHIERE CON LA PALLINA */
+
+#info-shell {
+  margin: 0;
+  min-height: 1.5em;              
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+#tavolo-shell {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 3 / 1.4;       
+  --durata: 400ms;
+}
+
+.bicchiere {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% / 3);
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  transform: translateX(calc(var(--pos, 0) * 100%));
+  transition: transform var(--durata) ease-in-out;   /* parte piano, accelera, rallenta */
+  cursor: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#tavolo-shell[data-stato="scelta"] .bicchiere {
+  cursor: pointer;
+}
+
+.bicchiere:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: -3px;
+  border-radius: var(--raggio);
+}
+
+.coppa {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 5%;
+  height: 70%;
+  z-index: 2;
+  background-image: url("../imgs/06.png");
+  background-size: contain;
+  background-position: center bottom; 
+  background-repeat: no-repeat; 
+
+  /*
+  background: linear-gradient(to top, var(--testo) 0 18%, var(--casella) 18% 100%);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  */
+
+  transition: transform 0.35s ease;
+}
+
+.bicchiere.alzato .coppa {
+  transform: translateY(-45%);
+}
+
+.pallina {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--oro);
+  z-index: 1;
+}
