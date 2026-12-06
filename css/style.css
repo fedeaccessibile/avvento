@@ -785,3 +785,88 @@ dialog input:focus {
   background: var(--oro);
   z-index: 1;
 }
+
+/* DISEGNA A MEMORIA */
+
+#info-pr {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+
+#griglia-pr {
+  display: grid;
+  grid-template-columns: repeat(var(--colonne, 8), 1fr);
+  gap: 2px;
+  width: min(100%, 420px);
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--ombra);
+}
+
+.cella-pr {
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#griglia-pr[data-stato="mostra"] .cella-pr,
+#griglia-pr[data-stato="fine"] .cella-pr {
+  cursor: default;
+}
+
+
+.cella-pr.piena {
+  background: var(--colore);
+}
+
+.cella-pr.errore {
+  outline: 3px dashed var(--testo);
+  outline-offset: -3px;
+}
+
+#tavolozza-pr {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.colore-pr {
+  width: 3rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 3px solid transparent;    
+  border-radius: 50%;
+  background: var(--colore);
+  box-shadow: 0 3px 0 var(--ombra);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.15s ease;
+}
+
+.colore-pr.gomma {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--testo);
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.colore-pr[aria-pressed="true"] {
+  border-color: var(--testo);
+  transform: scale(1.12);
+}
+
+.pulsanti-pr {
+  display: flex;
+  gap: 0.75rem;
+}

@@ -34,3 +34,7 @@ function mostraFinale() {
 }
 
 controllaAccesso();
+
+function attendi(ms) {
+  return new Promise((risolvi) => setTimeout(risolvi, ms));
+}
