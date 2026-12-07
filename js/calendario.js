@@ -5,7 +5,8 @@ const SOLUZIONI = {
   4: "9f9c1b96c25bff823adb9ab87eb469b500a311d28d0cbd3a11e44c2f57dfc69a",
   5: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
   6: "944dd67dca597574b398d122034f7b29ffe8d9ce9488efc0b212681d90a5d0f6",
-  7: "c9ae5a10ae8824d79d22c3e571ef302f5368e51afa1f551b374f06cbbd682410"
+  7: "c9ae5a10ae8824d79d22c3e571ef302f5368e51afa1f551b374f06cbbd682410",
+  8: "94aec9fbed989ece189a7e172c9cf41669050495152bc4c1dbf2a38d7fd85627"
 };
 
 const calendario = document.getElementById("calendario");

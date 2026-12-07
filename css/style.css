@@ -7,6 +7,7 @@
    --ombra: rgba(0, 0, 0, 0.35);
    --raggio: 12px;
    --verde: #12df5af1;
+   --c: #f2c14e;
    
    --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -869,4 +870,122 @@ dialog input:focus {
 .pulsanti-pr {
   display: flex;
   gap: 0.75rem;
+}
+
+/* IMPICCATO */
+
+#indizio-imp,
+#info-imp {
+  margin: 0;
+  text-align: center;
+}
+
+#indizio-imp {
+  font-style: italic;
+}
+
+#info-imp {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+
+.disegno-albero {
+  width: min(60%, 220px);
+  height: auto;
+}
+
+.disegno-albero .chioma { fill: #2a7a3b; }
+.disegno-albero .tronco { fill: #7a4a24; }
+
+.disegno-albero .parte {
+  fill: var(--c, #c50000);
+  transition: fill 0.4s ease;
+}
+
+.disegno-albero .parte.attiva {
+  fill: #555555;
+}
+
+#frase-imp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.2rem;
+  max-width: 560px;
+  text-transform: uppercase;
+}
+
+.parola {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lettera-imp {
+  width: clamp(1.2rem, 6vw, 1.8rem);
+  min-height: 1.4em;
+  border-bottom: 3px solid var(--testo);
+  font-size: clamp(1.1rem, 5vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.lettera-imp.simbolo {
+  width: auto;
+  border-bottom-color: transparent;
+}
+
+.lettera-imp.rivelata {
+  color: var(--oro);
+}
+
+
+#tastiera-imp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: min(100%, 560px);
+}
+
+.riga-tastiera {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.tasto {
+  flex: 1;
+  max-width: 2.8rem;
+  height: 3rem;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--testo);
+  color: var(--sfondo);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tasto:active {
+  transform: translateY(2px);
+}
+
+.tasto:disabled {
+  cursor: default;
+  color: var(--sfondo);
+}
+
+.tasto.giusta {
+  background: #27ae60;
+  color: #ffffff;
+}
+
+.tasto.sbagliata {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--testo);
+  opacity: 0.5;
 }

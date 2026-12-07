@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/calendario.js" defer></script>
+        <script src="../js/giorno08.js" defer></script>
+    </head>
+    <body data-giorno="8">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>🎄L'impiccato natalizio🎄</h1>
+            <h2>Indovina la frase o la parola, ad ogbi errore perdi una pallina.<br>
+                Riuscirai ad indovinare prima di finire i tentativi?</h2>
+        </header>
+        <main class="pagina-gioco">
+            <p id="indizio-imp"></p>
+
+            <svg id="disegno-imp" class="disegno-albero" viewBox="0 0 200 220"
+                role="img" aria-label="Albero di Natale con le luci">
+            <polygon class="chioma" points="100,15 175,180 25,180" />
+            <rect class="tronco" x="88" y="180" width="24" height="30" />
+            <circle class="parte" style="--c: #00ff00" cx="100" cy="55"  r="9" />
+            <circle class="parte" style="--c: #ff0000" cx="80"  cy="95"  r="9" />
+            <circle class="parte" style="--c: #0000ff" cx="122" cy="105" r="9" />
+            <circle class="parte" style="--c: #00ffff" cx="65"  cy="145" r="9" />
+            <circle class="parte" style="--c: #ffff00" cx="100" cy="140" r="9" />
+            <circle class="parte" style="--c: #ff00ff" cx="138" cy="150" r="9" />
+            </svg>
+
+            <div id="frase-imp"></div>
+            <p id="info-imp"></p>
+            <div id="tastiera-imp" hidden></div>
+            <button type="button" id="riprova-imp" class="pulsante-gioco" hidden>Riprova</button>
+            <section id="finale" class="finale" hidden>
+                <p>Indovinato!🎉</p>
+                <img src="../imgs/08.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>
