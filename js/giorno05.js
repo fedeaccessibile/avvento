@@ -15,13 +15,6 @@ let coppieTrovate = 0;
 
 griglia.style.setProperty("--colonne", COLONNE);
 
-function mescola(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-  return array;
-}
 
 function creaCarta(contenuto, coppia) {
   const carta = document.createElement("button");
