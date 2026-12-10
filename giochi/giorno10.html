@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/parole5.js" defer></script>
+        <script src="../js/giorno10.js" defer></script>
+    </head>
+    <body data-giorno="10">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>🔤Wordle: Indovina la parola🔤</h1>
+            <h2>Quante parole da 5 lettere conosci? Hai 6 tentativi per indovinare questa.<br>
+                Le lettere saranno verdi se al posto giusto, gialle se al posto sbagliato e grigie se assenti.</h2>
+        </header>
+        <main class="pagina-gioco">
+            <p id="info-w" aria-live="polite"></p>
+
+            <div id="tabellone-w"></div>
+            <div id="tastiera-w"></div>
+            <button type="button" id="riprova-w" class="pulsante-gioco" hidden>Riprova</button>
+            <section id="finale" class="finale" hidden>
+                <p>Indovinato!🎉</p>
+                <img src="../imgs/10.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>

@@ -1047,3 +1047,157 @@ dialog input:focus {
     transition: none;
   }
 }
+
+/* WORDLE */
+
+#tabellone-w,
+#tastiera-w {
+  --verde: #538d4e;
+  --giallo: #c9b458;
+  --grigio: #3a3a3c;
+  --nero: #121213;
+}
+
+#info-w {
+  margin: 0;
+  min-height: 1.5em;
+  font-weight: 700;
+  text-align: center;
+}
+
+#tabellone-w {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 330px);
+}
+
+.riga-w {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.casella-w {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 2px solid var(--grigio);
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  font-weight: 700;
+  color: var(--testo);
+  text-transform: uppercase;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.casella-w.piena {
+  border-color: #878a8c;
+  animation: salto 0.1s ease;
+}
+
+@keyframes salto {
+  50% { transform: scale(1.1); }
+}
+
+.casella-w[data-stato="giusta"]   { --colore-stato: var(--verde); }
+.casella-w[data-stato="presente"] { --colore-stato: var(--giallo); }
+.casella-w[data-stato="assente"]  { --colore-stato: var(--grigio); }
+
+
+.casella-w[data-stato] {
+  background: var(--colore-stato);
+  border-color: var(--colore-stato);
+  color: #ffffff;
+  animation: gira-casella var(--durata, 500ms) ease both;
+  animation-delay: calc(var(--indice) * var(--ritardo, 250ms));
+}
+
+
+@keyframes gira-casella {
+  0% {
+    transform: rotateX(0deg);
+    background: transparent;
+    border-color: #878a8c;
+  }
+  49% {
+    background: transparent;
+    border-color: #878a8c;
+  }
+  50% {
+    transform: rotateX(90deg);
+    background: var(--colore-stato);
+    border-color: var(--colore-stato);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+
+.riga-w.scuoti {
+  animation: scuoti 0.4s ease;
+}
+
+@keyframes scuoti {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+
+
+#tastiera-w {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(100%, 500px);
+}
+
+.riga-tastiera-w {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+
+.tasto-w {
+  flex: 1;
+  max-width: 2.6rem;
+  height: 3.3rem;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: var(--nero);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease;
+}
+
+.tasto-w:active {
+  transform: translateY(2px);
+}
+
+
+.tasto-w.tasto-largo {
+  flex: 1.5;
+  max-width: 4rem;
+  font-size: 0.8rem;
+}
+
+
+.tasto-w[data-stato="giusta"]   { background: var(--verde); }
+.tasto-w[data-stato="presente"] { background: var(--giallo); }
+.tasto-w[data-stato="assente"]  { background: var(--grigio); color: #9a9a9a; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .casella-w,
+  .casella-w[data-stato],
+  .riga-w.scuoti {
+    animation: none;
+  }
+}

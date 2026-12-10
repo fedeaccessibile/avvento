@@ -20,12 +20,6 @@ let provate = new Set();
 let errori = 0;
 let inGioco = false;
 
-function base(carattere) {
-  return carattere
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toUpperCase();
-}
 
 function eLettera(carattere) {
   return /^[A-Z]$/.test(base(carattere));

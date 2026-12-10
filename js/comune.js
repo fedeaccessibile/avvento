@@ -46,3 +46,10 @@ function mescola(array) {
   }
   return array;
 }
+
+function base(carattere) {
+  return carattere
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase();
+}
