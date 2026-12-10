@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/giorno11.js" defer></script>
+    </head>
+    <body data-giorno="11">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>🚦Simon says🚦</h1>
+            <h2>Ripeti la sequenza dei colori!</h2>
+        </header>
+        <main class="pagina-gioco">
+            <p id="info-simon" aria-live="polite"></p>
+            
+            <div id="simon"></div>
+            <div class="pulsanti-simon">
+                <button type="button" id="avvia-simon" class="pulsante-gioco">Inizia</button>
+                <button type="button" id="audio-simon" aria-pressed="true" class="pulsante-gioco">🔊</button>
+            </div>
+            <section id="finale" class="finale" hidden>
+                <p>Complimenti per la memoria🧠</p>
+                <img src="../imgs/11.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>
