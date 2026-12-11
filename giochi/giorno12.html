@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/calendario.js" defer></script>
+        <script src="../js/giorno12.js" defer></script>
+    </head>
+    <body data-giorno="12">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>✌️Dobble natalizio✌️</h1>
+            <h2>Trova il simbolo in comune (ce n'è solo uno!)</h2>
+        </header>
+        <main class="pagina-gioco">
+            <p id="info-dobble"></p>
+            <div id="carta-alto" class="carta-dobble"></div>
+            <p id="contatore-dobble"></p>
+            <div id="carta-basso" class="carta-dobble"></div>
+            <button type="button" id="avvia-dobble" class="pulsante-gioco">Inizia</button>
+            <section id="finale" class="finale" hidden>
+                <p>Incredibile!🤩</p>
+                <img src="../imgs/12.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>
