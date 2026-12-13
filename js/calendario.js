@@ -11,7 +11,8 @@ const SOLUZIONI = {
   10: "b7b8eadd01f8f6adabeb945b0b385e890d7ed77812ffb61f813108425df95bde",
   11: "c6065b56cc56bc233a13861e1c9419537832309d7d28613aef997e51ad7793f4",
   12: "6a0da33e42e56de46a7f6a9e99c6ac4d6fbc9960a1941d10c17df8a6c61cc62f",
-  13: "f0ea779db2e5c70a55bc3b11ad42230f121ecf27c14c2c8bfed8d85a007e2ff6"
+  13: "f0ea779db2e5c70a55bc3b11ad42230f121ecf27c14c2c8bfed8d85a007e2ff6",
+  14: "3d3eb7dd21103610205ad36da7fbc89d182de80eccc75e0284414fad1b479f79"
 };
 
 const calendario = document.getElementById("calendario");
