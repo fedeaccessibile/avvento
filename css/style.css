@@ -1068,13 +1068,12 @@ dialog input:focus {
 #tabellone-w {
   display: grid;
   gap: 6px;
-  width: min(100%, 330px);
+  width: min(100%, calc(var(--lunghezza, 5) * 66px));
 }
 
 .riga-w {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(var(--lunghezza, 5), 1fr);  gap: 6px;
 }
 
 .casella-w {
