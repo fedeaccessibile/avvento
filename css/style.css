@@ -1371,3 +1371,79 @@ dialog input:focus {
   0%   { box-shadow: 0 0 0 5px #c0392b; background: rgba(192, 57, 43, 0.25); }
   100% { box-shadow: 0 0 0 5px transparent; background: transparent; }
 }
+
+/* TROVA LE DIFFERENZE */
+
+#info-diff {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.scena-diff {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: min(100%, 1000px);
+}
+
+.riquadro-diff {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 480px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--ombra);
+  cursor: crosshair;                     /* sul computer il cursore diventa un mirino */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.riquadro-diff img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.segno-diff {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--angolo, 0deg));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.segno-diff.trovata {
+  border: 3px solid #27ae60;
+  box-shadow: 0 0 0 2px #ffffff;
+  animation: appare 0.3s ease;
+}
+
+@keyframes appare {
+  from {
+    transform: translate(-50%, -50%) rotate(var(--angolo, 0deg)) scale(1.6);
+    opacity: 0;
+  }
+}
+
+.segno-diff.taratura {
+  border: 2px dashed #ff00ff;
+}
+
+.segno-diff.sbagliato {
+  aspect-ratio: auto;
+  color: #c0392b;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 3px #ffffff;
+  animation: svanisce 0.7s ease forwards;
+}
+
+@keyframes svanisce {
+  to { opacity: 0; }
+}
