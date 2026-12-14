@@ -1446,3 +1446,94 @@ dialog input:focus {
 @keyframes svanisce {
   to { opacity: 0; }
 }
+
+/* PUZZLE SCORREVOLE */
+
+#info-15 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+#tavola-15 {
+  position: relative;
+  width: min(90vw, 60vh, 420px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ombra);
+  --spazio: 3px;
+  --durata: 150ms;
+}
+
+.tessera {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25%;
+  height: 25%;
+  padding: 0;
+  border: var(--spazio) solid transparent;
+  border-radius: 8px;
+  background-color: var(--casella);   /* si vede solo se l'immagine manca */
+  background-clip: padding-box;
+  background-size: cover;             /* l'immagine riempie la tessera */
+  background-position: center;
+  transform: translate(calc(var(--colonna) * 100%), calc(var(--riga) * 100%));
+  transition:
+    transform var(--durata) ease,
+    border-width 0.4s ease,
+    border-radius 0.4s ease;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tessera:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: -3px;
+}
+
+.numero-tessera {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  min-width: 1.4em;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: clamp(0.65rem, 2.5vw, 0.85rem);
+  font-weight: 700;
+  line-height: 1.3;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#tavola-15[data-stato="risolto"] {
+  --spazio: 0px;
+}
+
+#tavola-15[data-stato="risolto"] .tessera {
+  border-radius: 0;
+  cursor: default;
+}
+
+#tavola-15[data-stato="risolto"] .numero-tessera {
+  opacity: 0;
+}
+
+.tessera.ultima {
+  animation: compare-pezzo 0.5s ease;
+}
+
+@keyframes compare-pezzo {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tessera {
+    transition: none;
+  }
+}
