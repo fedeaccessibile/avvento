@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/giorno17.js" defer></script>
+    </head>
+    <body data-giorno="17">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>🎁Campo minato🎁</h1>
+            <h2>Libera tutte le caselle, attenzione ai pacchi regalo!</h2>
+        </header>
+        <main class="pagina-gioco">
+            <div id="barra-cm">
+                <span id="contatore-cm"></span>
+                <span id="tempo-cm"></span>
+            </div>
+
+            <p id="info-cm" aria-live="polite"></p>
+            
+            <div id="griglia-cm"></div>
+            <div class="pulsanti-cm">
+                <button type="button" id="modo-cm" class="pulsante-gioco" aria-pressed="false">🚩</button>
+                <button type="button" id="nuova-cm" class="pulsante-gioco">Nuova partita</button>
+            </div>
+            <section id="finale" class="finale" hidden>
+                <p>Ce l'hai fatta!🎁</p>
+                <img src="../imgs/17.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>
