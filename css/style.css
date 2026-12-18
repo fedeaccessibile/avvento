@@ -1828,3 +1828,120 @@ dialog input:focus {
 .pezzo {
   filter: drop-shadow(0 0 6px gold) brightness(1.3);
 }
+
+/* CONNECTIONS */
+
+#info-conn,
+#errori-conn {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 700;
+  text-align: center;
+}
+
+#risolti-conn,
+#griglia-conn {
+  width: min(100%, 520px);
+}
+
+#risolti-conn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#griglia-conn {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.parola-conn {
+  min-height: 3.6rem;
+  padding: 4px;
+  border: none;
+  border-radius: 8px;
+  background: var(--testo);
+  color: var(--sfondo);
+  font: inherit;
+  font-size: clamp(0.65rem, 3vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.parola-conn:active {
+  transform: scale(0.95);
+}
+
+.parola-conn[aria-pressed="true"] {
+  background: #5a594e;
+  color: #ffffff;
+}
+
+.parola-conn.salta {
+  animation: salta 0.4s ease;
+  animation-delay: calc(var(--indice) * 60ms);
+}
+
+@keyframes salta {
+  50% { transform: translateY(-10px); }
+}
+
+.parola-conn.scuoti {
+  animation: scuoti 0.4s ease;
+}
+
+.fascia-conn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.6rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  color: #1a1a1a;
+  text-align: center;
+  text-transform: uppercase;
+  animation: compare-fascia 0.35s ease;
+}
+
+.fascia-conn strong {
+  font-size: 0.95rem;
+}
+
+.fascia-conn span {
+  font-size: 0.8rem;
+}
+
+.fascia-conn[data-livello="0"] { background: #f9df6d; }
+.fascia-conn[data-livello="1"] { background: #a0c35a; }
+.fascia-conn[data-livello="2"] { background: #b0c4ef; }
+.fascia-conn[data-livello="3"] { background: #ba81c5; }
+
+@keyframes compare-fascia {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+.pulsanti-conn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parola-conn.salta,
+  .parola-conn.scuoti,
+  .fascia-conn {
+    animation: none;
+  }
+}
