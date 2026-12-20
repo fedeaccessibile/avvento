@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/giorno20.js" defer></script>
+    </head>
+    <body data-giorno="20">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>⁉️Chi ha più...⁉️</h1>
+            <h2>Quante ne sai? Rispondi correttamente ad almeno 3 domande su 5 per vincere!</h2>
+        </header>
+        <main class="pagina-gioco">
+
+            <section id="intro-hl">
+                <p>Quiz</p>
+                <button type="button" id="inizia-hl" class="pulsante-gioco">Inizia</button>
+            </section>
+
+            <section id="gioco-hl" hidden>
+                <div class="barra-hl">
+                    <span id="tempo-hl"></span>
+                    <div class="progresso-hl">
+                        <div id="pallini-hl"></div>
+                        <span id="round-hl"></span>
+                    </div>
+                </div>
+                <p id="domanda-hl"></p>
+                <div id="carte-hl"></div>
+                
+                <div id="esito-hl" hidden>
+                    <h2 id="titolo-esito-hl"></h2>
+                    <p id="spiegazione-hl"></p>
+                    <img id="img-esito-hl" alt="" hidden>
+                    <button type="button" id="prossima-hl" class="pulsante-gioco">Prossima domanda</button>
+                </div>
+            </section>
+
+            <section id="fine-hl" hidden>
+                <p id="risultato-hl">Hey</p>
+                <button type="button" id="riprova-hl" class="pulsante-gioco" hidden>Gioca ancora</button>
+            </section>
+
+            <section id="finale" class="finale" hidden>
+                <p>Non te ne sfugge nessuna!😮</p>
+                <img src="../imgs/20.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>
