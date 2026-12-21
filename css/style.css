@@ -503,7 +503,7 @@ dialog input:focus {
   width: clamp(1.8rem, 8vw, 2.4rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 2px solid rgba(0, 0, 0, 0.25);   /* bordino scuro: si vede anche il bianco */
+  border: 2px solid rgba(0, 0, 0, 0.25);
 }
 
 .pallino.vuoto {
@@ -525,7 +525,7 @@ dialog input:focus {
   justify-content: space-between;
   padding: 0.5rem 0.75rem;
   border-radius: var(--raggio);
-  background: rgba(255, 255, 255, 0.08);   /* bianco quasi trasparente: una fascia appena visibile */
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .pallini {
@@ -737,7 +737,7 @@ dialog input:focus {
   border: none;
   background: transparent;
   transform: translateX(calc(var(--pos, 0) * 100%));
-  transition: transform var(--durata) ease-in-out;   /* parte piano, accelera, rallenta */
+  transition: transform var(--durata) ease-in-out;
   cursor: default;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -765,10 +765,6 @@ dialog input:focus {
   background-position: center bottom; 
   background-repeat: no-repeat; 
 
-  /*
-  background: linear-gradient(to top, var(--testo) 0 18%, var(--casella) 18% 100%);
-  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
-  */
 
   transition: transform 0.35s ease;
 }
@@ -1238,10 +1234,10 @@ dialog input:focus {
 }
 
 
-.pad[data-pad="0"] { background: #2ecc40; border-top-left-radius: 100%; }     /* verde, in alto a sinistra */
-.pad[data-pad="1"] { background: #ff4136; border-top-right-radius: 100%; }    /* rosso, in alto a destra */
-.pad[data-pad="2"] { background: #ffdc00; border-bottom-left-radius: 100%; }  /* giallo, in basso a sinistra */
-.pad[data-pad="3"] { background: #0074d9; border-bottom-right-radius: 100%; } /* blu, in basso a destra */
+.pad[data-pad="0"] { background: #2ecc40; border-top-left-radius: 100%; }
+.pad[data-pad="1"] { background: #ff4136; border-top-right-radius: 100%; }
+.pad[data-pad="2"] { background: #ffdc00; border-bottom-left-radius: 100%; }
+.pad[data-pad="3"] { background: #0074d9; border-bottom-right-radius: 100%; }
 
 
 #simon[data-stato="ascolto"] .pad {
@@ -1396,7 +1392,7 @@ dialog input:focus {
   overflow: hidden;
   border-radius: 8px;
   box-shadow: 0 4px 0 var(--ombra);
-  cursor: crosshair;                     /* sul computer il cursore diventa un mirino */
+  cursor: crosshair;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1478,9 +1474,9 @@ dialog input:focus {
   padding: 0;
   border: var(--spazio) solid transparent;
   border-radius: 8px;
-  background-color: var(--casella);   /* si vede solo se l'immagine manca */
+  background-color: var(--casella);
   background-clip: padding-box;
-  background-size: cover;             /* l'immagine riempie la tessera */
+  background-size: cover;
   background-position: center;
   transform: translate(calc(var(--colonna) * 100%), calc(var(--riga) * 100%));
   transition:
@@ -1557,7 +1553,7 @@ dialog input:focus {
   gap: 2rem;
   font-size: 1.2rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;   /* il tempo che scorre non "balla" */
+  font-variant-numeric: tabular-nums;
 }
 
 #info-cm {
@@ -2250,6 +2246,127 @@ dialog input:focus {
     transition: none;
   }
   .piu-uno {
+    animation: none;
+  }
+}
+
+/* LABIRINTO AL BUIO */
+
+#info-lab {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+#tavola-lab {
+  display: grid;
+  grid-template-columns: repeat(var(--lato, 15), 1fr);
+  grid-template-rows: repeat(var(--lato, 15), 1fr);
+  width: min(100%, 60vh, 440px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #05070c;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tessera-lab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #05070c;
+  font-size: min(4.4vw, 1.4rem);
+  line-height: 1;
+  transition: background-color 0.25s ease, opacity 0.25s ease;
+}
+
+
+.tessera-lab.corridoio {
+  background: #cfd9e6;
+}
+
+.tessera-lab.muro {
+  --mattone: #9c4a26;
+  --malta: #5a2a16;
+
+  background-color: var(--mattone);
+  background-image:
+    linear-gradient(to bottom,
+      var(--malta) 0 6%, transparent 6% 47%,
+      var(--malta) 47% 53%, transparent 53% 94%,
+      var(--malta) 94%),
+    linear-gradient(90deg,
+      transparent 46%, var(--malta) 46% 54%, transparent 54%),
+    linear-gradient(90deg,
+      var(--malta) 0 4%, transparent 4% 96%, var(--malta) 96%);
+  background-size: 100% 100%, 100% 50%, 100% 50%;
+  background-position: 0 0, 0 0, 0 100%;
+  background-repeat: no-repeat;
+}
+
+.tessera-lab.vista {
+  opacity: 0.3;
+}
+
+.tessera-lab.sbatte {
+  animation: sbatte 0.25s ease;
+}
+
+@keyframes sbatte {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+#tavola-lab[data-stato="rivelato"] .tessera-lab {
+  transition: background-color 0.8s ease;
+}
+
+.croce-lab {
+  display: grid;
+  grid-template-columns: repeat(3, 3.4rem);
+  grid-template-rows: repeat(3, 3.4rem);
+  grid-template-areas:
+    ".   su  ."
+    "sx  .   dx"
+    ".   giu .";
+  gap: 0.4rem;
+}
+
+.croce-lab [data-direzione="su"]       { grid-area: su; }
+.croce-lab [data-direzione="giu"]      { grid-area: giu; }
+.croce-lab [data-direzione="sinistra"] { grid-area: sx; }
+.croce-lab [data-direzione="destra"]   { grid-area: dx; }
+
+.croce-lab button {
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--testo);
+  color: var(--sfondo);
+  font-size: 1.4rem;
+  box-shadow: 0 3px 0 var(--ombra);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.croce-lab button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ombra);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tessera-lab,
+  #tavola-lab[data-stato="rivelato"] .tessera-lab {
+    transition: none;
+  }
+  .tessera-lab.sbatte {
     animation: none;
   }
 }

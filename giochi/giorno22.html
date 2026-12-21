@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/giorno22.js" defer></script>
+    </head>
+    <body data-giorno="22">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>🔦Labirinto al buio🔦</h1>
+            <h2>Risolvi il labirinto!</h2>
+        </header>
+        <main class="pagina-gioco">
+
+            <p id="info-lab"></p>
+            <div id="tavola-lab"></div>
+            <div class="croce-lab">
+                <button type="button" data-direzione="su" aria-label="Su">⬆️</button>
+                <button type="button" data-direzione="sinistra" aria-label="Sinistra">⬅️</button>
+                <button type="button" data-direzione="destra" aria-label="Destra">➡️</button>
+                <button type="button" data-direzione="giu" aria-label="Giù">⬇️</button>
+            </div>
+            <button type="button" id="nuovo-lab" class="pulsante-gioco">Inizia</button>
+            <section id="finale" class="finale" hidden>
+                <p>Altro che Arianna e Teseo!🧶</p>
+                <img src="../imgs/22.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>
