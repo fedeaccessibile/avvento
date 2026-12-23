@@ -939,7 +939,8 @@ dialog input:focus {
 }
 
 
-#tastiera-imp {
+#tastiera-imp,
+#tastiera-cifra {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -2368,5 +2369,756 @@ dialog input:focus {
   }
   .tessera-lab.sbatte {
     animation: none;
+  }
+}
+
+/* ACCENDI LA LUCE */
+
+#istruzioni-testo-luci,
+#info-luci,
+#tempo-luci {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+#info-luci {
+  min-height: 1.4em;
+}
+
+
+#scena-luci {
+  width: min(100%, 560px);
+  height: auto;
+}
+
+.luce {
+  fill: #4b4b4b;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 1;
+}
+
+.luce[data-tinta="0"] { color: #ff5252; }
+.luce[data-tinta="1"] { color: #ffd54f; }
+.luce[data-tinta="2"] { color: #4fc3f7; }
+.luce[data-tinta="3"] { color: #69f0ae; }
+
+.luce.stella { color: #ffd54f; }
+
+#scena-luci[data-stato="accese"] .luce {
+  fill: currentColor;
+  filter: drop-shadow(0 0 4px currentColor);
+  animation: lampeggia 1.2s ease-in-out infinite;
+  animation-delay: var(--ritardo, 0s);
+}
+
+@keyframes lampeggia {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+#scena-luci[data-stato="fulminate"] .luce {
+  animation: fulmina 1s linear forwards;
+}
+
+@keyframes fulmina {
+  0%   { fill: #fff8e1; }
+  12%  { fill: #4b4b4b; }
+  24%  { fill: #fff8e1; }
+  36%  { fill: #4b4b4b; }
+  52%  { fill: #fffde7; }
+  70%  { fill: #3a3a3a; }
+  100% { fill: #1e1e1e; }
+}
+
+#scena-luci[data-stato="bruciate"] .luce {
+  fill: #1e1e1e;
+}
+
+#istruzioni-luci {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+#istruzioni-luci li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--testo);
+  color: var(--sfondo);
+  font-size: 0.9rem;
+  font-weight: 700;
+  counter-increment: passo;
+  transition: opacity 0.2s ease;
+}
+
+#istruzioni-luci li::before {
+  content: counter(passo) ".";
+}
+
+#istruzioni-luci li[data-cavo]::after {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  background: var(--c);
+}
+
+#istruzioni-luci li.fatto {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+[data-cavo="blu"]    { --c: #1e63d6; }
+[data-cavo="rosso"]  { --c: #d62828; }
+[data-cavo="verde"]  { --c: #2a9d4b; }
+[data-cavo="giallo"] { --c: #f2c230; }
+
+
+.impianto-luci {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+#ciabatta {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem 0.7rem;
+  border-radius: 10px;
+  background: #e9ecef;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12), 0 4px 0 var(--ombra);
+}
+
+.presa-cavo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 2.8rem;
+  height: 6.2rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filo {
+  width: 6px;
+  flex: 1;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.spina {
+  position: relative;
+  z-index: 1;
+  width: 1.6rem;
+  height: 1.3rem;
+  border-radius: 4px 4px 6px 6px;
+  background: var(--c);
+  filter: brightness(0.85);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+  transition: margin-bottom 0.2s ease;
+}
+
+.presa {
+  position: relative;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-top: 0.35rem;
+  border: 2px solid #9aa3ab;
+  border-radius: 50%;
+  background: #cfd4d9;
+  transition: box-shadow 0.2s ease;
+}
+
+.presa::before,
+.presa::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #4a4f54;
+  transform: translateY(-50%);
+}
+
+.presa::before { left: 28%; }
+.presa::after  { right: 28%; }
+
+.presa-cavo.fatto .spina {
+  margin-bottom: -1.35rem;
+}
+
+.presa-cavo.fatto .presa {
+  box-shadow: 0 0 0 3px #2a9d4b;
+}
+
+.presa-cavo:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+#contatore {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.7rem;
+  border: 3px solid #9ea4a9;
+  border-radius: 6px;
+  background: #cfd3d6;
+}
+
+.interruttore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sede {
+  position: relative;
+  width: 2rem;
+  height: 3.8rem;
+  border: 2px solid #8a9096;
+  border-radius: 4px;
+  background: #f8f9fa;
+}
+
+.sede::before {
+  content: "";
+  position: absolute;
+  top: 22%;
+  bottom: 12%;
+  left: 50%;
+  width: 0.95rem;
+  border-radius: 3px;
+  background: #2d2d2d;
+  transform: translateX(-50%);
+}
+
+.sede::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.3rem;
+  border-radius: 2px;
+  background: #b0b5ba;
+  transform: translateX(-50%);
+  transition: background-color 0.15s ease;
+}
+
+.leva {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 12%;
+  width: 1.3rem;
+  height: 1.2rem;
+  border: 1px solid #6c757d;
+  border-radius: 3px;
+  background: #e9ecef;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+  transform: translateX(-50%);
+  transition: bottom 0.15s ease;
+}
+
+.interruttore.fatto .leva {
+  bottom: 46%;
+}
+
+.interruttore.fatto .sede::after {
+  background: #2a9d4b;
+}
+
+.lettera {
+  color: #333333;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.interruttore:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scena-luci[data-stato="accese"] .luce,
+  #scena-luci[data-stato="fulminate"] .luce {
+    animation: none;
+  }
+  .spina,
+  .leva {
+    transition: none;
+  }
+}
+
+/* IL SENTIERO DELL'ELFO */
+
+#info-sentiero {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 700;
+  text-align: center;
+}
+
+#tavola-sentiero {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--dim, 5), 1fr);
+  grid-template-rows: repeat(var(--dim, 5), 1fr);
+  gap: 4px;
+  width: min(100%, 50vh, 400px);
+  aspect-ratio: 1;
+  padding: 4px;
+  border-radius: var(--raggio);
+  background: #3f6b3a;
+}
+
+.cella-sentiero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 6px;
+  background: #cfe3c4;
+  font-size: min(8vw, 2.2rem);
+  line-height: 1;
+}
+
+.cella-sentiero.raccolto {
+  animation: raccogli 0.35s ease forwards;
+}
+
+@keyframes raccogli {
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.elfo-sentiero {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 4px;
+  width: calc((100% - 8px - (var(--dim, 5) - 1) * 4px) / var(--dim, 5));
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: translate(
+    calc(var(--colonna, 0) * (100% + 4px)),
+    calc(var(--riga, 0) * (100% + 4px))
+  );
+  transition: transform var(--passo, 360ms) ease-in-out;
+  pointer-events: none;
+}
+
+.elfo-sentiero.senza-transizione {
+  transition: none;
+}
+
+.elfo-sentiero.sbatte {
+  animation: sbatte-elfo 0.35s ease;
+}
+
+@keyframes sbatte-elfo {
+  50% {
+    transform: translate(
+      calc((var(--colonna, 0) + var(--dc, 0) * 0.3) * (100% + 4px)),
+      calc((var(--riga, 0) + var(--dr, 0) * 0.3) * (100% + 4px))
+    );
+  }
+}
+
+
+#programma-sentiero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mossa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 8px;
+  background: var(--testo);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.mossa.vuota {
+  background: transparent;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  cursor: default;
+}
+
+.mossa.corrente {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 3px var(--oro);
+}
+
+.mossa.eseguita {
+  opacity: 0.45;
+}
+
+
+.comandi-sentiero,
+.azioni-sentiero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.comandi-sentiero button {
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--testo);
+  font-size: 1.5rem;
+  box-shadow: 0 3px 0 var(--ombra);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.comandi-sentiero button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ombra);
+}
+
+.comandi-sentiero button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  box-shadow: none;
+}
+
+#via-sentiero {
+  background: #2a9d4b;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elfo-sentiero {
+    transition: none;
+  }
+  .elfo-sentiero.sbatte,
+  .cella-sentiero.raccolto {
+    animation: none;
+  }
+  .cella-sentiero.raccolto {
+    opacity: 0;
+  }
+}
+
+#tempo-luci {
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#tempo-luci.urgente {
+  color: #ff6b6b;
+  animation: pulsa-tempo 1s ease infinite;
+}
+
+@keyframes pulsa-tempo {
+  50% { transform: scale(1.25); }
+}
+
+#istruzioni-luci li.nascosta {
+  min-width: 3rem;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--testo);
+}
+
+#istruzioni-luci li.errore {
+  background: #c0392b;
+  color: #ffffff;
+}
+
+#istruzioni-luci li.rivelata {
+  opacity: 0.8;
+}
+
+.presa-cavo:disabled,
+.interruttore:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tempo-luci.urgente {
+    animation: none;
+  }
+}
+
+/* DECIFRA IL MESSAGGIO */
+
+#info-cifra {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 700;
+  text-align: center;
+}
+
+#legenda-cifra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 560px;
+}
+
+.voce-legenda {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.55rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--testo);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.voce-legenda.nascosta {
+  border: 2px dashed var(--oro);
+  background: transparent;
+  cursor: pointer;
+}
+
+#frase-cifra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 1.2rem;
+  max-width: 600px;
+}
+
+.parola-cifra {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.tessera-cifra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 2rem;
+  padding: 0.2rem 0.1rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--testo);
+  font: inherit;
+}
+
+.simbolo-cifra {
+  font-size: clamp(1.2rem, 5.5vw, 1.7rem);
+  line-height: 1;
+}
+
+.lettera-cifra {
+  min-width: 1.4rem;
+  min-height: 1.5rem;
+  border-bottom: 2px solid var(--testo);
+  font-size: clamp(1rem, 4.5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.tessera-cifra.da-trovare {
+  cursor: pointer;
+}
+
+.tessera-cifra.da-trovare .lettera-cifra {
+  border-bottom-color: var(--oro);
+  color: var(--oro);
+}
+
+.segno-cifra {
+  align-self: flex-end;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.tessera-cifra.selezionata,
+.voce-legenda.selezionata {
+  background: rgba(242, 193, 78, 0.25);
+  outline: 2px solid var(--oro);
+}
+
+.tessera-cifra.sbagliata .lettera-cifra,
+.voce-legenda.sbagliata .valore-legenda {
+  color: #ff6b6b;
+  border-bottom-color: #ff6b6b;
+}
+
+.tessera-cifra:disabled,
+.voce-legenda:disabled {
+  color: var(--testo);
+  cursor: default;
+}
+
+
+/* LA PALLA DI NEVE */
+
+.finale.finale-globo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: transparent;
+  color: var(--testo);
+}
+
+#globo {
+  width: min(80vw, 50vh, 340px);
+  transform-origin: 50% 90%;
+}
+
+.vetro {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2c5d8a 0%, #163a5c 60%, #0d2740 100%);
+  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.vetro::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 10%;
+  left: 14%;
+  width: 30%;
+  height: 16%;
+  border-radius: 50%;
+  background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+
+.vetro #scena-luci {
+  position: absolute;
+  left: 8%;
+  bottom: 10%;
+  width: 84%;
+}
+
+#neve-globo {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fiocco {
+  position: absolute;
+  top: -5%;
+  width: var(--dimensione, 4px);
+  height: var(--dimensione, 4px);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  animation: cade var(--durata, 3s) linear var(--ritardo, 0s) both;
+}
+
+@keyframes cade {
+  from {
+    top: -5%;
+    transform: translateX(0);
+  }
+  to {
+    top: 92%;
+    transform: translateX(var(--deriva, 0px));
+  }
+}
+
+.base-globo {
+  position: relative;
+  width: 72%;
+  height: 3.2rem;
+  margin: -1.4rem auto 0;
+  background: linear-gradient(#8b5a2b, #5d3a1a);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+#globo.scossa {
+  animation: scuoti-globo 0.6s ease;
+}
+
+@keyframes scuoti-globo {
+  15%  { transform: rotate(-8deg); }
+  35%  { transform: rotate(7deg); }
+  55%  { transform: rotate(-5deg); }
+  75%  { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+#auguri-globo {
+  margin: 0;
+  color: var(--oro);
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  font-weight: 700;
+  text-align: center;
+  animation: compare-auguri 0.8s ease;
+}
+
+@keyframes compare-auguri {
+  from {
+    transform: translateY(10px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #globo.scossa,
+  #auguri-globo {
+    animation: none;
+  }
+  .fiocco {
+    animation-duration: 0s;
   }
 }

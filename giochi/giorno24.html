@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/giorno24.js" defer></script>
+    </head>
+    <body data-giorno="24">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>🧭Il sentiero dell'elfo🧭</h1>
+            <h2>Codifica la strada da far percorrere all'elfo!<br>Prendi tutti i regali ed evita gli alberi</h2>
+        </header>
+        <main class="pagina-gioco">
+
+            <p id="info-sentiero"></p>
+            <div id="tavola-sentiero"></div>
+            <ol id="programma-sentiero"></ol>
+            <div class="comandi-sentiero">
+                <button type="button" data-comando="su" aria-label="Su">⬆️</button>
+                <button type="button" data-comando="sinistra" aria-label="Sinistra">⬅️</button>
+                <button type="button" data-comando="destra" aria-label="Destra">➡️</button>
+                <button type="button" data-comando="giu" aria-label="Giù">⬇️</button>
+            </div>
+            <div class="azioni-sentiero">
+                <button type="button" id="cancella-sentiero" class="pulsante-gioco">Cancella</button>
+                <button type="button" id="svuota-sentiero" class="pulsante-gioco">Svuota</button>
+                <button type="button" id="via-sentiero" class="pulsante-gioco">VIA!</button>
+                <button type="button" id="nuovo-sentiero" class="pulsante-gioco">Nuovo</button>
+            </div>
+            <section id="finale" class="finale" hidden>
+                <p>Il coding inizia da qui!🧑‍💻</p>
+                <img src="../imgs/24.gif" alt="Applausi">
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>

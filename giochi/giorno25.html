@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendario dell'Avvento</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script src="../js/comune.js" defer></script>
+        <script src="../js/giorno25.js" defer></script>
+    </head>
+    <body data-giorno="25">
+        <header class="site-header">
+            <a href="../index.html" class="indietro">← Calendario ←</a>
+            <h1>Calendario dell'Avvento 2026</h1>
+            <h1>🔤Decifra il messaggio!🔤</h1>
+            <h2>C'è un messaggio in codice, decifralo!</h2>
+        </header>
+        <main class="pagina-gioco">
+            <p id="info-cifra" aria-live="polite">Clicca un simbolo per associargli una lettera</p>
+
+            <div id="legenda-cifra"></div>
+            <div id="frase-cifra"></div>
+            <div id="tastiera-cifra"></div>
+            <section id="finale" class="finale finale-globo" hidden>
+                <div id="globo">
+                    <div class="vetro">
+                        <svg id="scena-luci" data-stato="accese" viewBox="0 0 400 240" role="img" aria-label="Un albero di Natale e un presepe con le luci">
+                            <rect x="0" y="222" width="400" height="18" fill="#e8eef4" />
+
+                            <rect x="88" y="200" width="24" height="24" fill="#6b4226" />
+                            <polygon points="100,110 18,206 182,206" fill="#2e7d32" />
+                            <polygon points="100,70 30,160 170,160" fill="#33873a" />
+                            <polygon points="100,30 42,110 158,110" fill="#3a9442" />
+                            <polygon class="luce stella"
+                                points="100,10 105,22 118,22 108,30 112,43 100,35 88,43 92,30 82,22 95,22" />
+                            <circle class="luce" cx="100" cy="58" r="6" />
+                            <circle class="luce" cx="82" cy="92" r="6" />
+                            <circle class="luce" cx="120" cy="96" r="6" />
+                            <circle class="luce" cx="66" cy="138" r="6" />
+                            <circle class="luce" cx="100" cy="128" r="6" />
+                            <circle class="luce" cx="134" cy="142" r="6" />
+                            <circle class="luce" cx="50" cy="186" r="6" />
+                            <circle class="luce" cx="86" cy="178" r="6" />
+                            <circle class="luce" cx="120" cy="188" r="6" />
+                            <circle class="luce" cx="152" cy="180" r="6" />
+
+                            <rect x="236" y="112" width="148" height="112" fill="#8d6e63" />
+                            <rect x="276" y="140" width="68" height="84" fill="#3e2723" />
+                            <polygon points="220,118 310,58 400,118" fill="#5d4037" />
+                            <rect x="290" y="198" width="40" height="14" rx="3" fill="#a1887f" />
+                            <ellipse cx="310" cy="196" rx="10" ry="6" fill="#f3e0c0" />
+                            <polygon class="luce stella"
+                                points="310,8 315,20 328,20 318,28 322,41 310,33 298,41 302,28 292,20 305,20" />
+                            <circle class="luce" cx="236" cy="100" r="5" />
+                            <circle class="luce" cx="254" cy="88" r="5" />
+                            <circle class="luce" cx="272" cy="76" r="5" />
+                            <circle class="luce" cx="290" cy="64" r="5" />
+                            <circle class="luce" cx="310" cy="52" r="5" />
+                            <circle class="luce" cx="330" cy="64" r="5" />
+                            <circle class="luce" cx="348" cy="76" r="5" />
+                            <circle class="luce" cx="366" cy="88" r="5" />
+                            <circle class="luce" cx="384" cy="100" r="5" />
+                        </svg>
+                        <div id="neve-globo"></div>
+                    </div>
+                    <div class="base-globo"></div>
+                </div>
+                <button type="button" id="scuoti-globo" class="pulsante-gioco">Scuoti</button>
+                <p id="auguri-globo" hidden>Che questo Natale porti gioia, speranza e Luce a te e alla tua famiglia💫</p>
+            </section>
+        </main>
+        <footer>Questo sito non raccoglie dati personali</footer>
+    </body>
+</html>
